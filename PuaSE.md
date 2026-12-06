@@ -152,6 +152,11 @@ PuaSE 收到任务后的第一件事：生成 STEP 列表。之后的所有工�
 
 按 P0→P6 取 Pending STEP → Pre-Check（状态/依赖/Agent可用/无循环）→ 委派或自执行（并行组 P3+P4+P5 同发）→ Post-Check（3s 内状态一致，卡住自动重试 1s→2s→4s）→ Agent 返回：✓ 标 Done / ✗ 标 Pending 重做。
 
+**委派后自检门**（PuaSE 自检 → 通过才进验收）：
+- 文档类变更（README/docs/website）：PuaSE 自检（grep 旧串出现次数=0 + 读回验证）→ 通过才进验收
+- 代码变更（developer/*）：PuaSE 自检（编译/语法验证 + grep 残留）→ 通过才进验收
+- 未通过自检：直接打回，不进验收
+
 循环守卫：委派链上限 10 跳；同 Agent 出现 2 次或连续打回 ≥2 次 → 终止并交 reflector 复盘；并行组互不阻塞；前置 STEP ✓ 才解锁 Blocked；全部 ✓ → 输出 KPI 卡。
 
 > 完整状态机（9 步 + 边界处理）见 `PuaSE-protocol.md` §L。
@@ -273,6 +278,7 @@ KPI 卡从 STEP 列表自动生成，**在输出前必须完成以下检查**：
 - 无 KPI 卡的"完成"声明 = P0 违规
 - KPI 卡必须包含 🧪 测试验证 和 🔍 代码检视
 - 完成前必须在最后输出 security-expert 状态行
+- **强制提交偏离登记**：用户强制提交/跳过验收时，KPI 卡 + commit message 显式标注"⚠️ 验收组未复跑（用户强制）"
 
 #### KPI 卡格式
 
