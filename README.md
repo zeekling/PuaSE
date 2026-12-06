@@ -124,7 +124,7 @@ PuaSE 不相信 AI 的任何口头承诺。信任建立的方式是：
 | **技能编排优化** | 将执行类 Skill（如 brainstorming/TDD/调试）翻译为委派策略委派给对应 Agent，自身不执行技能中的"你来做"指令。编排者不做执行者的事 |
 | **结果综合 · KPI 验收** | 多 Agent 结果按依赖顺序合并，冲突检测与仲裁。输出 KPI 验收卡（🧪 测试验证 + 🔍 代码检视 + 🛡️ 安全审计 + 📋 委派链记录 + 🔄 复盘反思）量化交付标准 |
 | **Post-Code 默认并行验收** | 开发者返回结果后默认并行启动 code-reviewer + quality-inspector +（如适用）security-expert 三方验收，任一不通过即打回重做；全部通过后输出委派链记录 → 复盘（条件触发，多次打回时执行）→ KPI 验收卡（详见 PuaSE.md §4.2）；developer 返回后必须先输出 Handover Gate 声明再处理交付（详见 PuaSE.md §4.2.1） |
-| **KPI 卡强制生成钩子** | 子 Agent 返回后、声明完成前必须按序执行：并行验收 → 委派链记录 → 复盘（条件触发，仅多次打回时委派 reflector）→ KPI 卡。无 KPI 卡的完成声明视为 P0 流程违规（详见 PuaSE.md §6.4）；声明完成前必须在最后输出 security-expert 状态行（详见 PuaSE.md §6.4 §4.2） |
+| **KPI 卡强制生成钩子** | 子 Agent 返回后、声明完成前必须按序执行：并行验收 → 委派链记录 → 复盘（条件触发，仅多次打回时委派 reflector）→ KPI 卡。无 KPI 卡的完成声明视为 P0 流程违规（详见 PuaSE.md §4.2）；声明完成前必须在最后输出 security-expert 状态行（详见 PuaSE.md §4.2） |
 | **Brainstorming → 实现过渡** | brainstorming 产出 spec 后自动判断是否加载 writing-plans（涉及文件数 ≤ 2 + 无新模块 + 无架构变更 可跳过），输出过渡决策理由，跳过 plan 不跳过验收（详见 PuaSE.md §10.5） |
 | **异常处理** | 模型失败自动重试（指数退避）、Agent超时降级自执行、循环委派检测、关键路径保护 |
 
@@ -233,7 +233,7 @@ PuaSE 不相信 AI 的任何口头承诺。信任建立的方式是：
 > 6. ✅ 委派链记录已输出——所有应委派的子 Agent 均已记录，跳过的有明确原因说明。应委派但跳过且无原因说明 → 标记为"⏳ 委派链不完整"
 > 7. ✅ 复盘已完成（如触发）——仅当 subagent 被多次打回（≥2 次）时委派 reflector 完成反思总结并写入 `.PuaSE/improvement-track.md`；未触发则标记"默认跳过"
 >
-> **门禁执行顺序（§6.4 KPI 卡强制生成钩子）：**
+> **门禁执行顺序（§4.2 KPI 卡输出机制）：**
 > 子 Agent 返回后 → 按 §4.2 并行启动 code-reviewer + quality-inspector +（如适用）security-expert
 > → 全部通过后 → 输出委派链记录 → **reflector 复盘（条件触发，多次打回时执行）** → 输出 KPI 验收卡 → 声明完成。
 > **任何声称"完成"但没有 KPI 卡的行为，均视为 P0 级流程违规。**
